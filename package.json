@@ -1,0 +1,13 @@
+{
+  "name": "shinsekai-cet-listening",
+  "version": "0.5.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "format:check": "prettier --check frontend tests/*.test.js package.json plugin.json"
+  },
+  "devDependencies": {
+    "prettier": "3.8.3"
+  }
+}

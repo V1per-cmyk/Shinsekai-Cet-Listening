@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title></title>
+    <link rel="stylesheet" href="practice.css" />
+    <link rel="stylesheet" href="study.css" />
+  </head>
+  <body>
+    <main>
+      <header class="masthead">
+        <div>
+          <h1 data-i18n="settingsTitle"></h1>
+        </div>
+      </header>
+      <p id="status" role="status"></p>
+      <div id="error" class="error" role="alert" hidden></div>
+      <section class="sk-card">
+        <h2 class="sk-card__title" data-i18n="defaultsTitle"></h2>
+        <form class="preference-grid" id="preferences">
+          <label
+            ><span data-i18n="level"></span
+            ><select class="sk-select" id="default-level">
+              <option value="all" data-i18n="allLevels"></option>
+              <option value="CET4">CET-4</option>
+              <option value="CET6">CET-6</option>
+            </select></label
+          >
+          <label
+            ><span data-i18n="companionMode"></span
+            ><select class="sk-select" id="default-companion_mode">
+              <option value="guided" data-i18n="guided"></option>
+              <option value="independent" data-i18n="independent"></option></select
+          ></label>
+          <label
+            ><span data-i18n="paceLabel"></span
+            ><select class="sk-select" id="default-pace">
+              <option value="exam" data-i18n="pace.exam"></option>
+              <option value="piece" data-i18n="pace.piece"></option></select
+          ></label>
+          <label
+            ><span data-i18n="mode"></span
+            ><select class="sk-select" id="default-mode">
+              <option value="practice" data-i18n="practice"></option>
+              <option value="intensive" data-i18n="intensive"></option></select
+          ></label>
+          <button class="sk-btn--primary sk-btn" type="submit" data-i18n="saveSettings"></button>
+        </form>
+      </section>
+      <section class="sk-card">
+        <h2 class="sk-card__title" data-i18n="libraryTitle"></h2>
+        <ul id="library"></ul>
+      </section>
+      <section class="sk-card" id="batch-drop">
+        <h2 class="sk-card__title" data-i18n="batchTitle"></h2>
+        <p class="sk-help" data-i18n="batchHelp"></p>
+        <div class="sk-row">
+          <label class="file-button sk-btn"
+            ><span data-i18n="batchFolder"></span
+            ><input id="batch-folder" type="file" webkitdirectory directory multiple
+          /></label>
+          <label class="file-button sk-btn"
+            ><span data-i18n="batchFiles"></span
+            ><input id="batch-files" type="file" multiple accept=".pdf,image/*,audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac"
+          /></label>
+          <button type="button" id="batch-clear" class="sk-btn sk-btn--ghost" data-i18n="batchClear" disabled></button>
+        </div>
+        <p id="batch-progress" class="sk-help" role="status"></p>
+        <p id="batch-unmatched" class="sk-help"></p>
+        <div id="batch-plan" class="sk-stack"></div>
+        <div class="sk-row batch-actions">
+          <button type="button" id="batch-generate" class="sk-btn" data-i18n="makeDraft" disabled></button>
+          <button
+            type="button"
+            id="batch-cancel"
+            class="sk-btn sk-btn--ghost"
+            data-i18n="replaceCancel"
+            hidden
+          ></button>
+        </div>
+        <label class="tag"
+          ><input id="batch-confirm" type="checkbox" disabled /><span data-i18n="batchConfirm"></span
+        ></label>
+        <button
+          type="button"
+          id="batch-import"
+          class="sk-btn sk-btn--primary"
+          data-i18n="batchImport"
+          disabled
+        ></button>
+      </section>
+      <details class="sk-card" id="manual-import">
+        <summary data-i18n="manualImport"></summary>
+        <p data-i18n="documentHelp"></p>
+        <label class="file-button sk-btn"
+          ><span data-i18n="importMaterial"></span><input id="import-json" type="file" accept=".json,application/json"
+        /></label>
+        <details id="import-options" open>
+          <summary data-i18n="materialInfo"></summary>
+          <div class="preference-grid">
+            <label
+              ><span data-i18n="materialTitle"></span><input class="sk-input" id="draft-title" maxlength="200"
+            /></label>
+            <label
+              ><span data-i18n="level"></span
+              ><select class="sk-select" id="draft-level">
+                <option value="CET6">CET-6</option>
+                <option value="CET4">CET-4</option>
+              </select></label
+            >
+            <label
+              ><span data-i18n="sourceLabel"></span><input class="sk-input" id="draft-source" maxlength="1000"
+            /></label>
+            <label
+              ><span data-i18n="typeLabel"></span
+              ><select class="sk-select" id="draft-type">
+                <option value="conversation" data-i18n="type.conversation"></option>
+                <option value="news" data-i18n="type.news"></option>
+                <option value="passage" data-i18n="type.passage"></option>
+                <option value="lecture" data-i18n="type.lecture"></option></select
+            ></label>
+            <label
+              ><span data-i18n="pageStart"></span
+              ><input class="sk-input" id="page-start" type="number" min="1" value="1"
+            /></label>
+            <label
+              ><span data-i18n="pageEnd"></span><input class="sk-input" id="page-end" type="number" min="1" value="10"
+            /></label>
+          </div>
+        </details>
+        <label class="file-button sk-btn"
+          ><span data-i18n="paperFiles"></span><input id="paper-files" type="file" multiple accept=".pdf,image/*"
+        /></label>
+        <label class="file-button sk-btn"
+          ><span data-i18n="referenceFiles"></span
+          ><input id="reference-files" type="file" multiple accept=".pdf,image/*"
+        /></label>
+        <label class="file-button sk-btn"
+          ><span data-i18n="chooseAudio"></span><input id="draft-audio" type="file" accept="audio/*,.mp3,.wav,.m4a"
+        /></label>
+        <p class="sk-help" id="draft-audio-name"></p>
+        <details id="extracted-reference">
+          <summary data-i18n="extractedText"></summary>
+          <label
+            ><span data-i18n="paperText"></span><textarea class="sk-textarea" id="paper-text" rows="10"></textarea>
+          </label>
+          <label
+            ><span data-i18n="referenceText"></span
+            ><textarea class="sk-textarea" id="reference-text" rows="10"></textarea>
+          </label>
+        </details>
+        <details id="additional-reference">
+          <summary data-i18n="additionalReference"></summary>
+          <label
+            ><span data-i18n="answerKey"></span
+            ><textarea class="sk-textarea" id="answer-key" rows="2" placeholder="1 A 2 B 3 C"></textarea>
+          </label>
+          <label
+            ><span data-i18n="transcriptText"></span
+            ><textarea class="sk-textarea" id="transcript-text" rows="6"></textarea>
+          </label>
+        </details>
+        <button class="sk-btn" id="make-draft" data-i18n="makeDraft"></button>
+        <p id="draft-summary" role="status"></p>
+        <div id="draft-editor"></div>
+        <details>
+          <summary data-i18n="advancedDraft"></summary>
+          <label
+            ><span data-i18n="reviewDraft"></span
+            ><textarea class="sk-textarea" id="material-draft" rows="16" spellcheck="false"></textarea></label
+          ><button class="sk-btn" id="apply-json" data-i18n="applyJson"></button>
+        </details>
+        <label><input id="confirm-draft" type="checkbox" /><span data-i18n="confirmDraft"></span></label>
+        <button class="sk-btn--primary sk-btn" id="save-draft" data-i18n="importConfirmed"></button>
+      </details>
+    </main>
+    <script type="module" src="settings.js"></script>
+  </body>
+</html>

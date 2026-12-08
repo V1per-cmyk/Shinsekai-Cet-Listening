@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title></title>
+    <link rel="stylesheet" href="practice.css" />
+    <link rel="stylesheet" href="setup.css" />
+  </head>
+  <body>
+    <main>
+      <header class="masthead">
+        <div>
+          <h1 data-i18n="setupTitle"></h1>
+        </div>
+      </header>
+      <aside id="setup-guide" class="sk-card sk-row setup-guide" hidden>
+        <p class="sk-help" data-i18n="setupGuide"></p>
+        <button class="sk-btn sk-btn--ghost" id="dismiss-guide" type="button" data-i18n="dismissGuide"></button>
+      </aside>
+      <div id="error" class="error" role="alert" hidden></div>
+      <form class="sk-card" id="configuration">
+        <label
+          ><span data-i18n="level"></span
+          ><select class="sk-select" id="level">
+            <option value="all" data-i18n="allLevels"></option>
+            <option value="CET4">CET-4</option>
+            <option value="CET6">CET-6</option>
+          </select></label
+        >
+        <label
+          ><span data-i18n="material"></span
+          ><select class="sk-select" id="material" required></select
+        ></label>
+        <details class="material-info">
+          <summary data-i18n="materialInfo"></summary>
+          <p class="sk-help" id="source"></p>
+        </details>
+        <div class="setup-field">
+          <div class="option-heading">
+            <label for="mode" data-i18n="mode"></label>
+            <div class="option-help" data-option-help="mode">
+              <button
+                type="button"
+                class="sk-btn sk-btn--ghost help-trigger"
+                aria-controls="mode-help"
+                aria-describedby="mode-help"
+                aria-expanded="false"
+              >
+                ⓘ
+              </button>
+              <div id="mode-help" class="sk-card option-tooltip" role="tooltip" hidden></div>
+            </div>
+          </div>
+          <select class="sk-select" id="mode">
+            <option value="practice" data-i18n="practice"></option>
+            <option value="intensive" data-i18n="intensive"></option>
+          </select>
+        </div>
+        <div class="setup-field">
+          <div class="option-heading">
+            <label for="scope" data-i18n="scopeLabel"></label>
+            <div class="option-help" data-option-help="scope">
+              <button
+                type="button"
+                class="sk-btn sk-btn--ghost help-trigger"
+                aria-controls="scope-help"
+                aria-describedby="scope-help"
+                aria-expanded="false"
+              >
+                ⓘ
+              </button>
+              <div id="scope-help" class="sk-card option-tooltip" role="tooltip" hidden></div>
+            </div>
+          </div>
+          <select class="sk-select" id="scope">
+            <option value="full" data-i18n="scope.full"></option>
+            <option value="type" data-i18n="scope.type"></option>
+            <option value="skill" data-i18n="scope.skill"></option>
+            <option value="wrong" data-i18n="scope.wrong"></option>
+            <option value="marked" data-i18n="scope.marked"></option>
+          </select>
+        </div>
+        <label id="specialty-label"
+          ><span data-i18n="specialty"></span
+          ><select class="sk-select" id="specialty"></select
+        ></label>
+        <div class="setup-field">
+          <div class="option-heading">
+            <label for="companion-mode" data-i18n="companionMode"></label>
+            <div class="option-help" data-option-help="companion-mode">
+              <button
+                type="button"
+                class="sk-btn sk-btn--ghost help-trigger"
+                aria-controls="companion-mode-help"
+                aria-describedby="companion-mode-help"
+                aria-expanded="false"
+              >
+                ⓘ
+              </button>
+              <div id="companion-mode-help" class="sk-card option-tooltip" role="tooltip" hidden></div>
+            </div>
+          </div>
+          <select class="sk-select" id="companion-mode">
+            <option value="guided" data-i18n="guided"></option>
+            <option value="independent" data-i18n="independent"></option>
+          </select>
+        </div>
+        <div class="setup-field">
+          <div class="option-heading">
+            <label for="pace" data-i18n="paceLabel"></label>
+            <div class="option-help" data-option-help="pace">
+              <button
+                type="button"
+                class="sk-btn sk-btn--ghost help-trigger"
+                aria-controls="pace-help"
+                aria-describedby="pace-help"
+                aria-expanded="false"
+              >
+                ⓘ
+              </button>
+              <div id="pace-help" class="sk-card option-tooltip" role="tooltip" hidden></div>
+            </div>
+          </div>
+          <select class="sk-select" id="pace">
+            <option value="exam" data-i18n="pace.exam"></option>
+            <option value="piece" data-i18n="pace.piece"></option>
+          </select>
+        </div>
+      </form>
+      <div class="setup-actions">
+        <div id="replace-warning" class="error" role="alert" hidden>
+          <p data-i18n="replaceAttempt"></p>
+          <button class="sk-btn" id="confirm-replace" type="button" data-i18n="replaceConfirm"></button>
+          <button class="sk-btn" id="cancel-replace" type="button" data-i18n="replaceCancel"></button>
+        </div>
+        <button
+          class="sk-btn--primary sk-btn"
+          id="start"
+          type="submit"
+          form="configuration"
+          data-i18n="openStudy"
+        ></button>
+        <button class="sk-btn" id="resume" type="button" data-i18n="resumeStudy" hidden></button>
+      </div>
+    </main>
+    <script type="module" src="setup.js"></script>
+  </body>
+</html>

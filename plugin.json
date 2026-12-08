@@ -1,0 +1,11 @@
+{
+  "name": "cet_listening",
+  "display_name": "CET Listening Companion",
+  "version": "0.5.1",
+  "author": "V1per-cmyk",
+  "entry": "plugins.cet_listening.plugin:CetListeningPlugin",
+  "desc": "新世界四六级听力陪学插件，支持本地题库、独立学习窗口与角色聊天。开发预览，需配套宿主 SDK 扩展。",
+  "repo": "https://github.com/V1per-cmyk/Shinsekai-Cet-Listening",
+  "social_link": "https://github.com/V1per-cmyk",
+  "tags": ["learning", "CET", "listening"]
+}

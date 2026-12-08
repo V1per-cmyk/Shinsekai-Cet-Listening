@@ -1,0 +1,124 @@
+.preference-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-3);
+  align-items: end;
+}
+#import-options > .preference-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.preference-grid > label,
+.sk-card > label:not(.file-button):not(:has(input[type="checkbox"])),
+details > label:not(.file-button) {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-2) 0;
+}
+label > span {
+  font-size: var(--text-sm);
+}
+label:has(> input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.transcript-text {
+  white-space: pre-wrap;
+  user-select: text;
+  line-height: 1.8;
+  cursor: text;
+}
+mark {
+  color: var(--color-text-primary);
+  background: color-mix(in srgb, var(--color-warning) 30%, var(--color-bg-panel));
+  border-radius: var(--radius-control);
+}
+.annotation-row,
+.history-row {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.annotation-row .sk-btn,
+.history-row .sk-btn {
+  margin: var(--space-2) var(--space-2) 0 0;
+}
+.diff-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-2) 0;
+}
+.diff-insert,
+.diff-replace {
+  border-bottom: 2px solid var(--color-warning);
+}
+.diff-delete {
+  color: var(--color-danger);
+  text-decoration: underline;
+}
+.sk-card details,
+#draft-editor > * {
+  margin: var(--space-3) 0;
+}
+fieldset {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  padding: var(--space-3);
+}
+#library {
+  margin: var(--space-2) 0;
+  padding: 0;
+  list-style: none;
+}
+#library li {
+  margin: var(--space-1) 0;
+}
+.library-row {
+  padding: var(--space-2) 0;
+}
+.library-row > .sk-row > span:first-child {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.library-confirm {
+  margin-top: var(--space-2);
+}
+#status:empty,
+#batch-progress:empty,
+#batch-unmatched:empty,
+#draft-summary:empty,
+#draft-audio-name:empty,
+#weakness-summary:empty {
+  display: none;
+}
+.batch-sources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.batch-sources > label {
+  min-width: 0;
+}
+.batch-session {
+  margin-top: var(--space-3);
+}
+.batch-actions {
+  margin-top: var(--space-3);
+}
+#batch-drop.drag-over {
+  border-color: var(--color-accent-primary);
+  background: var(--color-control-hover);
+}
+.file-button:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+@media (max-width: 600px) {
+  .preference-grid,
+  .batch-sources,
+  #import-options > .preference-grid {
+    grid-template-columns: 1fr;
+  }
+}

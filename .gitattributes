@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.wav -text
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.gif -text
+*.ico -text

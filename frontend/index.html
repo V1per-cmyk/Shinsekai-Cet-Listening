@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title></title>
+    <link rel="stylesheet" href="practice.css" />
+    <link rel="stylesheet" href="study.css" />
+  </head>
+  <body>
+    <main>
+      <div id="error" class="error" role="alert" hidden></div>
+      <div id="practice" hidden>
+        <section class="lesson-head">
+          <div>
+            <h1 id="lesson-title"></h1>
+            <p class="sk-help" id="study-summary"></p>
+          </div>
+          <div class="sk-row">
+            <span class="sk-badge" id="phase"></span><span class="sk-help" id="saved" role="status"></span>
+          </div>
+        </section>
+        <details class="material-info">
+          <summary data-i18n="materialInfo"></summary>
+          <p class="sk-help" id="source"></p>
+        </details>
+        <div class="workspace">
+          <div class="main-column">
+            <section class="sk-card player-card">
+              <div class="section-title">
+                <h3 class="sk-card__title" data-i18n="player"></h3>
+                <label class="file-button sk-btn"
+                  ><span data-i18n="chooseAudio"></span
+                  ><input id="audio-file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg"
+                /></label>
+              </div>
+              <p class="sk-help" id="audio-name"></p>
+              <audio id="audio" preload="metadata"></audio>
+              <div class="transport">
+                <button class="sk-btn--primary sk-btn" id="play" data-i18n="play"></button
+                ><output id="time">00:00 / 00:00</output
+                ><label
+                  ><span data-i18n="speed"></span
+                  ><select class="sk-select" id="speed">
+                    <option>0.75</option>
+                    <option>0.9</option>
+                    <option selected>1</option>
+                    <option>1.25</option>
+                  </select></label
+                >
+              </div>
+              <input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Playback position" />
+              <div class="loop-controls">
+                <button class="sk-btn" id="mark-a" data-i18n="markA"></button
+                ><button class="sk-btn" id="mark-b" data-i18n="markB"></button
+                ><button class="sk-btn" id="loop" data-i18n="loopOff" aria-pressed="false"></button
+                ><button class="sk-btn" id="clear-range" data-i18n="clearRange"></button
+                ><span class="sk-help" id="loop-range"></span>
+              </div>
+              <p class="sk-help" id="play-state" role="status"></p>
+              <div id="bookmarks" class="bookmark-list"></div>
+              <div id="segment-controls" class="bookmark-list"></div>
+            </section>
+            <section class="sk-card">
+              <div class="section-title">
+                <h3 class="sk-card__title" data-i18n="questions"></h3>
+                <span class="sk-badge" id="score"></span>
+              </div>
+              <div id="questions"></div>
+              <button class="sk-btn--primary sk-btn" id="submit" data-i18n="submit"></button>
+              <button class="sk-btn" id="next-group" data-i18n="nextGroup" hidden></button>
+            </section>
+            <section class="sk-card">
+              <div class="section-title">
+                <h3 class="sk-card__title" data-i18n="transcript"></h3>
+                <button class="sk-btn" id="reveal" data-i18n="showTranscript"></button>
+              </div>
+              <p class="sk-help" id="transcript-help" data-i18n="transcriptHelp"></p>
+              <div id="segments"></div>
+              <div id="annotation-tools" class="sk-row" hidden>
+                <button class="sk-btn" id="mark-word" data-i18n="markWord"></button>
+                <button class="sk-btn" id="mark-sentence" data-i18n="markSentence"></button>
+              </div>
+              <div id="annotations"></div>
+            </section>
+            <details class="sk-card">
+              <summary data-i18n="sentenceDictation"></summary>
+              <div id="sentence-dictation"></div>
+            </details>
+          </div>
+          <aside>
+            <section class="sk-card coach">
+              <h3 class="sk-card__title" data-i18n="companion"></h3>
+              <p class="sk-help" id="companion-status" role="status"></p>
+              <button class="sk-btn" id="stop-companion" data-i18n="stopCompanion"></button>
+            </section>
+            <section class="sk-card">
+              <h3 class="sk-card__title" data-i18n="dictation"></h3>
+              <textarea class="sk-textarea" id="notes" rows="7" maxlength="10000"></textarea
+              ><button class="sk-btn" id="save-notes" data-i18n="saveNotes"></button>
+            </section>
+            <section class="sk-card" id="review" hidden>
+              <h3 class="sk-card__title" data-i18n="review"></h3>
+              <button class="sk-btn" id="verify" data-i18n="verify" data-i18n-title="verifyHelp"></button>
+              <fieldset id="error-tags">
+                <legend data-i18n="errorTags"></legend>
+              </fieldset>
+              <button class="sk-btn--primary sk-btn" id="complete" data-i18n="complete"></button>
+            </section>
+          </aside>
+        </div>
+      </div>
+      <p class="sk-empty" id="empty" data-i18n="empty"></p>
+      <details class="sk-card records">
+        <summary><span data-i18n="learningRecords"></span> <span class="sk-badge" id="history"></span></summary>
+        <p id="weakness-summary"></p>
+        <div id="history-list"></div>
+        <div id="record-detail"></div>
+      </details>
+    </main>
+    <script type="module" src="practice.js"></script>
+  </body>
+</html>

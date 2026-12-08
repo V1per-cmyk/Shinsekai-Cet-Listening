@@ -1,0 +1,3 @@
+# Local PDF/image import. Playback and ordinary character chat need no extra model.
+PyMuPDF>=1.26.7,<1.27
+rapidocr-onnxruntime>=1.4.4,<2

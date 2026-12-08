@@ -1,0 +1,67 @@
+main {
+  max-width: 560px;
+  padding-bottom: 148px;
+}
+#configuration {
+  display: grid;
+  gap: var(--space-3);
+}
+#configuration > label,
+.setup-field {
+  display: grid;
+  gap: var(--space-1);
+}
+.option-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  position: relative;
+}
+.help-trigger {
+  padding: 0 var(--space-2);
+  min-width: 32px;
+  color: var(--color-text-muted);
+}
+.option-tooltip {
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 0;
+  width: min(100%, 360px);
+  max-height: min(420px, 55vh);
+  overflow: auto;
+  z-index: 3;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+}
+.option-tooltip[data-placement="above"] {
+  top: auto;
+  bottom: 100%;
+}
+.option-explanation {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+.option-explanation + .option-explanation {
+  margin-top: var(--space-3);
+}
+.selected-option strong {
+  color: var(--color-accent-primary);
+}
+.setup-guide {
+  align-items: center;
+}
+.setup-guide > p {
+  flex: 1;
+  min-width: 160px;
+  margin: 0;
+}
+.setup-actions {
+  position: fixed;
+  inset: auto 0 0;
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-app);
+  border-top: 1px solid var(--color-border);
+  z-index: 1;
+}
